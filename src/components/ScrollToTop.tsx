@@ -33,7 +33,7 @@ const ScrollToTop = () => {
     <Button
       onClick={scrollToTop}
       size="icon"
-      className="fixed bottom-6 right-6 z-50 h-12 w-12 bg-green-600 hover:bg-green-700 text-white shadow-lg"
+      className="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 h-12 w-12 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg rounded-full transition-all duration-300 hover:scale-110"
     >
       <ArrowUp className="h-6 w-6" />
     </Button>

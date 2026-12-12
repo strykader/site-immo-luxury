@@ -2,19 +2,23 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import PropertyFilters, { FilterState } from "@/components/PropertyFilters";
 import FavoritesSystem from "./FavoritesSystem";
 const BiensSection = () => {
+  const navigate = useNavigate();
   const [filters, setFilters] = useState<FilterState>({
     typeOffre: "",
     type: "",
     etat: "",
-    localite: ""
+    localite: "",
+    minPrice: "",
+    maxPrice: ""
   });
   const [visibleResidences, setVisibleResidences] = useState(9);
   const residences = [{
     id: 1,
-    title: "Résidence Al Manar",
+    title: "Hydra Luxury Residences",
     location: "Said Hamdine, Alger",
     description: "Un complexe résidentiel moderne offrant tout le confort nécessaire pour une vie paisible et luxueuse.",
     image: "/placeholder.svg",
@@ -164,7 +168,11 @@ const BiensSection = () => {
                 <span className="text-sm px-3 py-1 bg-muted rounded-full">
                   {residence.status}
                 </span>
-                <Button variant="outline" size="sm">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate(`/bien/${residence.id}`)}
+                >
                   En savoir plus
                 </Button>
               </div>

@@ -20,10 +20,10 @@ const testimonials: Testimonial[] = [
     name: "Ahmed Benali",
     role: "Acheteur",
     rating: 5,
-    comment: "Excellente expérience avec Aymen Promotion. L'équipe a été très professionnelle et nous a trouvé exactement ce que nous cherchions. Je recommande vivement !",
+    comment: "Excellente expérience avec HYDRA LUXURY. L'équipe a été très professionnelle et nous a trouvé exactement ce que nous cherchions. Je recommande vivement !",
     date: "Décembre 2024",
     avatar: "/placeholder.svg",
-    property: "Résidence Al Manar"
+    property: "Résidence Hydra Premium"
   },
   {
     id: 2,
@@ -33,7 +33,7 @@ const testimonials: Testimonial[] = [
     comment: "Service client exceptionnel. L'appartement correspond parfaitement à nos attentes et le suivi a été impeccable. Merci à toute l'équipe !",
     date: "Novembre 2024",
     avatar: "/placeholder.svg",
-    property: "Complexe Andalous Garden"
+    property: "Complexe El Madania Luxury"
   },
   {
     id: 3,
@@ -43,7 +43,7 @@ const testimonials: Testimonial[] = [
     comment: "Investissement rentable grâce aux conseils avisés de l'équipe. Le processus d'achat a été fluide et transparent. Satisfait de mon choix.",
     date: "Octobre 2024",
     avatar: "/placeholder.svg",
-    property: "Villa Park Premium"
+    property: "Villa Belgaid Park"
   },
   {
     id: 4,
@@ -53,7 +53,7 @@ const testimonials: Testimonial[] = [
     comment: "Première expérience d'achat immobilier et tout s'est parfaitement déroulé. L'équipe a été patiente et m'a guidée à chaque étape.",
     date: "Septembre 2024",
     avatar: "/placeholder.svg",
-    property: "Tour Horizon City"
+    property: "Tour Bab El Oued"
   },
   {
     id: 5,
@@ -63,7 +63,7 @@ const testimonials: Testimonial[] = [
     comment: "Location rapide et efficace. L'appartement est conforme aux photos et la gestion locative est sérieuse. Je recommande.",
     date: "Août 2024",
     avatar: "/placeholder.svg",
-    property: "Résidence Marina Bay"
+    property: "Résidence El Khroub"
   }
 ];
 
@@ -82,128 +82,124 @@ const Testimonials: React.FC = () => {
     return Array.from({ length: 5 }, (_, i) => (
       <Star
         key={i}
-        className={`w-4 h-4 ${i < rating ? "text-yellow-400 fill-current" : "text-gray-300"
+        className={`w-4 h-4 ${i < rating ? "text-secondary fill-current" : "text-gray-300"
           }`}
       />
     ));
   };
 
   return (
-    <section className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50">
+    <section className="py-20 bg-card">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">
-            Ce que disent nos clients
+        <div className="text-center mb-16">
+          <h2 className="font-luxury text-4xl md:text-5xl font-bold text-gradient mb-6">
+            Témoignages Clients
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <div className="w-16 h-px bg-secondary mx-auto mb-6"></div>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Découvrez les témoignages de nos clients satisfaits qui nous font confiance pour leurs projets immobiliers.
           </p>
         </div>
 
-        {/* Statistiques */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-2">500+</div>
-            <div className="text-gray-600">Clients satisfaits</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-2">4.8/5</div>
-            <div className="text-gray-600">Note moyenne</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-2">98%</div>
-            <div className="text-gray-600">Taux de satisfaction</div>
-          </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-blue-600 mb-2">5 ans</div>
-            <div className="text-gray-600">D'expérience</div>
-          </div>
-        </div>
+        {/* Testimonials Carousel */}
+        <div className="relative max-w-4xl mx-auto">
+          {/* Navigation Buttons */}
+          <Button
+            onClick={prevTestimonial}
+            variant="outline"
+            size="icon"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 z-10 bg-card/80 hover:bg-card border-secondary/30 hover:border-secondary transition-all duration-300"
+          >
+            <ChevronLeft className="w-5 h-5 text-secondary" />
+          </Button>
 
-        {/* Témoignages */}
-        <div className="max-w-4xl mx-auto">
-          <Card className="relative overflow-hidden">
+          <Button
+            onClick={nextTestimonial}
+            variant="outline"
+            size="icon"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 z-10 bg-card/80 hover:bg-card border-secondary/30 hover:border-secondary transition-all duration-300"
+          >
+            <ChevronRight className="w-5 h-5 text-secondary" />
+          </Button>
+
+          {/* Testimonial Card */}
+          <Card className="bg-background/95 backdrop-blur-sm border-secondary/20 shadow-xl">
             <CardContent className="p-8">
-              <div className="flex items-center justify-between mb-6">
-                <Quote className="w-8 h-8 text-blue-200" />
-                <div className="flex gap-1">
+              <div className="flex flex-col items-center text-center">
+                {/* Quote Icon */}
+                <div className="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mb-6">
+                  <Quote className="w-8 h-8 text-black" />
+                </div>
+
+                {/* Rating */}
+                <div className="flex items-center mb-6">
                   {renderStars(testimonials[currentIndex].rating)}
                 </div>
-              </div>
 
-              <blockquote className="text-lg text-gray-700 mb-6 italic">
-                "{testimonials[currentIndex].comment}"
-              </blockquote>
+                {/* Comment */}
+                <blockquote className="text-lg md:text-xl text-foreground mb-8 italic leading-relaxed">
+                  "{testimonials[currentIndex].comment}"
+                </blockquote>
 
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
-                  <img
-                    src={testimonials[currentIndex].avatar}
-                    alt={testimonials[currentIndex].name}
-                    className="w-12 h-12 rounded-full object-cover"
-                  />
-                  <div>
-                    <div className="font-semibold text-gray-900">
+                {/* Property */}
+                {testimonials[currentIndex].property && (
+                  <div className="mb-6">
+                    <span className="inline-block bg-secondary text-black px-4 py-2 rounded-full text-sm font-semibold">
+                      {testimonials[currentIndex].property}
+                    </span>
+                  </div>
+                )}
+
+                {/* Author Info */}
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-secondary rounded-full flex items-center justify-center">
+                    <span className="text-black font-bold text-lg">
+                      {testimonials[currentIndex].name.charAt(0)}
+                    </span>
+                  </div>
+                  <div className="text-left">
+                    <div className="font-semibold text-foreground">
                       {testimonials[currentIndex].name}
                     </div>
-                    <div className="text-sm text-gray-600">
-                      {testimonials[currentIndex].role}
+                    <div className="text-sm text-muted-foreground">
+                      {testimonials[currentIndex].role} • {testimonials[currentIndex].date}
                     </div>
-                    {testimonials[currentIndex].property && (
-                      <div className="text-xs text-blue-600">
-                        {testimonials[currentIndex].property}
-                      </div>
-                    )}
                   </div>
-                </div>
-                <div className="text-sm text-gray-500">
-                  {testimonials[currentIndex].date}
                 </div>
               </div>
             </CardContent>
-
-            {/* Navigation */}
-            <div className="absolute top-1/2 -translate-y-1/2 left-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={prevTestimonial}
-                className="rounded-full w-10 h-10 p-0 bg-white shadow-md hover:bg-gray-50"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </Button>
-            </div>
-            <div className="absolute top-1/2 -translate-y-1/2 right-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={nextTestimonial}
-                className="rounded-full w-10 h-10 p-0 bg-white shadow-md hover:bg-gray-50"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </Button>
-            </div>
           </Card>
 
-          {/* Indicateurs */}
-          <div className="flex justify-center gap-2 mt-6">
+          {/* Dots Indicator */}
+          <div className="flex justify-center mt-8 space-x-2">
             {testimonials.map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-colors ${index === currentIndex ? "bg-blue-600" : "bg-gray-300"
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${index === currentIndex
+                  ? "bg-secondary scale-125"
+                  : "bg-muted hover:bg-secondary/50"
                   }`}
               />
             ))}
           </div>
         </div>
 
-        {/* CTA */}
-        <div className="text-center mt-12">
-          <Button size="lg" className="px-8">
-            Laisser un avis
-          </Button>
+        {/* Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-secondary mb-2">98%</div>
+            <div className="text-muted-foreground">Taux de satisfaction</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-secondary mb-2">500+</div>
+            <div className="text-muted-foreground">Clients satisfaits</div>
+          </div>
+          <div className="text-center">
+            <div className="text-3xl md:text-4xl font-bold text-secondary mb-2">4.9/5</div>
+            <div className="text-muted-foreground">Note moyenne</div>
+          </div>
         </div>
       </div>
     </section>

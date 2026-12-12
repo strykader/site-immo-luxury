@@ -1,73 +1,85 @@
-# Welcome to your Lovable project
+# 🏠 Hydra Luxury - Site Vitrine Immobilier
 
-## Project info
+Site vitrine immobilier moderne et optimisé pour Hydra Luxury, spécialisé dans l'immobilier de luxe à Alger.
 
-**URL**: https://lovable.dev/projects/5b34b0b7-8630-4518-8f86-1ea2a10e4867
+## ✨ Fonctionnalités
 
-## How can I edit this code?
+- **Gestion des biens** : Interface d'administration complète (CRUD)
+- **Authentification simplifiée** : Système partagé pour l'équipe
+- **Interface moderne** : Design responsive avec animations fluides
+- **PWA Ready** : Installation progressive sur mobile
+- **Performance optimisée** : Build optimisé et cache configuré
 
-There are several ways of editing your application.
+## 🚀 Démarrage Rapide
 
-**Use Lovable**
+### Prérequis
+- Node.js 18+
+- Compte Supabase
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/5b34b0b7-8630-4518-8f86-1ea2a10e4867) and start prompting.
+### Installation
 
-Changes made via Lovable will be committed automatically to this repo.
+1. **Cloner et installer**
+```bash
+git clone [url-du-repo]
+cd projet-vitrine-immo
+npm install
+```
 
-**Use your preferred IDE**
+2. **Configuration Supabase**
+   - Créer un projet Supabase
+   - Exécuter le script `supabase-setup.sql` dans l'éditeur SQL
+   - Créer `.env.local` :
+```env
+VITE_SUPABASE_URL=votre_url_supabase
+VITE_SUPABASE_ANON_KEY=votre_cle_anon_supabase
+```
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. **Démarrer**
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### URLs
+- **Site** : http://localhost:8080
+- **Admin** : http://localhost:8080/admin
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 🔧 Scripts
 
-**Use GitHub Codespaces**
+```bash
+npm run dev      # Développement
+npm run build    # Production
+npm run preview  # Prévisualisation
+npm run lint     # Vérification code
+npm run format   # Formatage
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 📁 Structure
 
-## What technologies are used for this project?
+```
+src/
+├── components/     # Composants React
+├── pages/         # Pages de l'application
+├── hooks/         # Hooks personnalisés
+├── integrations/  # Intégrations externes
+└── assets/        # Images et ressources
+```
 
-This project is built with:
+## 🔐 Authentification
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Système d'authentification partagée simplifié :
+- Connexion directe sans vérification email
+- Sessions automatiquement nettoyées
+- Logs de debugging dans la console
 
-## How can I deploy this project?
+## 🚀 Déploiement
 
-Simply open [Lovable](https://lovable.dev/projects/5b34b0b7-8630-4518-8f86-1ea2a10e4867) and click on Share -> Publish.
+```bash
+npm run build
+# Déployer le dossier dist/
+```
 
-## Can I connect a custom domain to my Lovable project?
+Compatible avec Vercel, Netlify et toutes les plateformes statiques.
 
-Yes, you can!
+---
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+**🎉 Prêt pour la production !**

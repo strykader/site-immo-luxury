@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Facebook, Instagram, Linkedin, Youtube, Twitter } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, Twitter, Building2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const Footer = () => {
@@ -38,11 +38,11 @@ const Footer = () => {
       title: "Catalogue envoyé !",
       description: "Le catalogue a été envoyé à votre adresse e-mail.",
     });
-    
+
     setIsDialogOpen(false);
     setFormData({
       firstName: "",
-      lastName: "", 
+      lastName: "",
       email: "",
       phone: "",
       acceptTerms: false
@@ -59,37 +59,46 @@ const Footer = () => {
   ];
 
   const localities = [
-    "Casablanca",
-    "Rabat", 
-    "Marrakech",
-    "Tanger",
-    "Agadir",
-    "Fès"
+    "Bab El Oued",
+    "Belgaid",
+    "Bir El Djir",
+    "El Khroub",
+    "El Madania",
+    "Hydra"
   ];
 
   return (
-    <footer className="bg-foreground text-background py-16">
+    <footer className="bg-card text-white py-16">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Left - Company Info */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold mb-6">IMAN Promotion</h3>
-            <div className="space-y-2">
-              <p>123 Avenue Mohammed V</p>
-              <p>Casablanca, Maroc</p>
-              <p>Tél: +212 5 22 XX XX XX</p>
-              <p>Email: contact@iman-promotion.ma</p>
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="w-10 h-10 bg-secondary rounded-full flex items-center justify-center">
+                <Building2 className="w-5 h-5 text-black" />
+              </div>
+              <div>
+                <h3 className="font-luxury text-2xl font-bold text-white">HYDRA LUXURY</h3>
+                <div className="w-8 h-px bg-secondary"></div>
+                <p className="text-xs text-white/70 tracking-widest">LIFESTYLE REALESTATE</p>
+              </div>
             </div>
-            
+            <div className="space-y-2 text-white/80">
+              <p>123 Avenue des Martyrs</p>
+              <p>Alger, Algérie</p>
+              <p>Tél: +213 21 XX XX XX</p>
+              <p>Email: contact@hydra-luxury.dz</p>
+            </div>
+
             {/* Social Links */}
             <div className="flex space-x-4 pt-4">
               {socialLinks.map((social, index) => (
                 <button
                   key={index}
-                  className="w-10 h-10 bg-background/10 rounded-full flex items-center justify-center hover:bg-background/20 transition-colors"
+                  className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary hover:text-black transition-all duration-300 group"
                   aria-label={social.label}
                 >
-                  <social.icon className="w-5 h-5" />
+                  <social.icon className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
                 </button>
               ))}
             </div>
@@ -97,36 +106,36 @@ const Footer = () => {
 
           {/* Center - Localities */}
           <div>
-            <h3 className="text-2xl font-bold mb-6">Nos localités</h3>
-            <div className="grid grid-cols-2 gap-3">
+            <h3 className="text-2xl font-bold mb-6 text-white">Nos localités</h3>
+            <div className="grid grid-cols-2 gap-2">
               {localities.map((locality, index) => (
-                <div 
+                <a
                   key={index}
-                  className="p-3 bg-background/10 rounded-lg text-center hover:bg-background/20 transition-colors cursor-pointer"
+                  href={`/nos-biens`}
+                  className="text-white/70 hover:text-secondary transition-colors duration-300 py-1"
                 >
                   {locality}
-                </div>
+                </a>
               ))}
             </div>
           </div>
 
-          {/* Right - Catalog */}
-          <div className="text-center">
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f"
-              alt="Catalogue"
-              className="w-full h-48 object-cover rounded-lg mb-4"
-            />
-            
+          {/* Right - Newsletter */}
+          <div>
+            <h3 className="text-2xl font-bold mb-6 text-white">Newsletter</h3>
+            <p className="text-white/70 mb-4">
+              Restez informé de nos nouveaux projets et offres exclusives.
+            </p>
+
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
               <DialogTrigger asChild>
-                <Button variant="secondary" size="lg" className="w-full">
-                  Télécharger le catalogue
+                <Button className="bg-secondary hover:bg-secondary/90 text-black font-semibold w-full">
+                  Recevoir le catalogue
                 </Button>
               </DialogTrigger>
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                  <DialogTitle>Télécharger le catalogue</DialogTitle>
+                  <DialogTitle className="font-luxury text-2xl">Recevoir notre catalogue</DialogTitle>
                 </DialogHeader>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
@@ -135,7 +144,7 @@ const Footer = () => {
                       <Input
                         id="firstName"
                         value={formData.firstName}
-                        onChange={(e) => handleInputChange("firstName", e.target.value)}
+                        onChange={(e) => handleInputChange('firstName', e.target.value)}
                         required
                       />
                     </div>
@@ -144,52 +153,60 @@ const Footer = () => {
                       <Input
                         id="lastName"
                         value={formData.lastName}
-                        onChange={(e) => handleInputChange("lastName", e.target.value)}
+                        onChange={(e) => handleInputChange('lastName', e.target.value)}
                         required
                       />
                     </div>
                   </div>
-                  
                   <div>
-                    <Label htmlFor="email">Adresse e-mail</Label>
+                    <Label htmlFor="email">Email</Label>
                     <Input
                       id="email"
                       type="email"
                       value={formData.email}
-                      onChange={(e) => handleInputChange("email", e.target.value)}
+                      onChange={(e) => handleInputChange('email', e.target.value)}
                       required
                     />
                   </div>
-                  
                   <div>
-                    <Label htmlFor="phone">Numéro de téléphone</Label>
+                    <Label htmlFor="phone">Téléphone</Label>
                     <Input
                       id="phone"
                       type="tel"
                       value={formData.phone}
-                      onChange={(e) => handleInputChange("phone", e.target.value)}
-                      required
+                      onChange={(e) => handleInputChange('phone', e.target.value)}
                     />
                   </div>
-                  
-                  <div className="flex items-start space-x-2">
+                  <div className="flex items-center space-x-2">
                     <Checkbox
-                      id="terms"
+                      id="acceptTerms"
                       checked={formData.acceptTerms}
-                      onCheckedChange={(checked) => handleInputChange("acceptTerms", checked)}
+                      onCheckedChange={(checked) => handleInputChange('acceptTerms', checked as boolean)}
                     />
-                    <Label htmlFor="terms" className="text-sm leading-5">
-                      J'atteste accepter que IMAN Promotion Immobilière assure la protection de ma vie privée en utilisant mes données personnelles uniquement pour gérer mon profil et mes demandes.
+                    <Label htmlFor="acceptTerms" className="text-sm">
+                      J'accepte de recevoir des communications de HYDRA LUXURY
                     </Label>
                   </div>
-                  
-                  <Button type="submit" className="w-full">
-                    Envoyer le catalogue
+                  <Button type="submit" className="bg-secondary hover:bg-secondary/90 text-black font-semibold w-full">
+                    Envoyer
                   </Button>
                 </form>
               </DialogContent>
             </Dialog>
           </div>
+        </div>
+
+        {/* Bottom - Copyright */}
+        <div className="border-t border-white/20 mt-12 pt-8 text-center">
+          <p className="text-white/60">
+            © 2024 HYDRA LUXURY. Tous droits réservés. |
+            <a href="/mentions-legales" className="hover:text-secondary transition-colors ml-2">
+              Mentions légales
+            </a> |
+            <a href="/politique-confidentialite" className="hover:text-secondary transition-colors ml-2">
+              Politique de confidentialité
+            </a>
+          </p>
         </div>
       </div>
     </footer>

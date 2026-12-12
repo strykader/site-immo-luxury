@@ -37,16 +37,19 @@ const FavoritesSystem: React.FC<FavoritesSystemProps> = ({ property, onToggle })
       setIsFavorite(true);
     }
 
+    // Déclencher un événement personnalisé pour notifier le header
+    window.dispatchEvent(new CustomEvent('favoritesUpdated'));
+
     onToggle?.(!isFavorite);
   };
 
   return (
     <button
       onClick={toggleFavorite}
-      className={`p-2 rounded-full transition-all duration-200 ${isFavorite
-        ? 'bg-red-500 text-white hover:bg-red-600'
-        : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-300'
-        }`}
+      className={isFavorite
+        ? 'bg-secondary text-black hover:bg-secondary/90 border border-secondary'
+        : 'bg-card text-muted-foreground hover:text-secondary border border-border hover:border-secondary/30'
+      }
       title={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
     >
       {isFavorite ? <Heart className="w-5 h-5 fill-current" /> : <HeartOff className="w-5 h-5" />}
@@ -67,12 +70,16 @@ export const useFavorites = () => {
     const newFavorites = [...favorites, property];
     setFavorites(newFavorites);
     localStorage.setItem('favorites', JSON.stringify(newFavorites));
+    // Déclencher un événement personnalisé pour notifier le header
+    window.dispatchEvent(new CustomEvent('favoritesUpdated'));
   };
 
   const removeFromFavorites = (propertyId: string) => {
     const newFavorites = favorites.filter(fav => fav.id !== propertyId);
     setFavorites(newFavorites);
     localStorage.setItem('favorites', JSON.stringify(newFavorites));
+    // Déclencher un événement personnalisé pour notifier le header
+    window.dispatchEvent(new CustomEvent('favoritesUpdated'));
   };
 
   const isFavorite = (propertyId: string) => {

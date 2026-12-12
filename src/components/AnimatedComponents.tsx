@@ -1,29 +1,29 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 // Variantes d'animation
 export const fadeInUp = {
   initial: { opacity: 0, y: 60 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 }
+  transition: { duration: 0.6, ease: "easeOut" }
 };
 
 export const fadeInLeft = {
   initial: { opacity: 0, x: -60 },
   animate: { opacity: 1, x: 0 },
-  transition: { duration: 0.6 }
+  transition: { duration: 0.6, ease: "easeOut" }
 };
 
 export const fadeInRight = {
   initial: { opacity: 0, x: 60 },
   animate: { opacity: 1, x: 0 },
-  transition: { duration: 0.6 }
+  transition: { duration: 0.6, ease: "easeOut" }
 };
 
 export const scaleIn = {
   initial: { opacity: 0, scale: 0.8 },
   animate: { opacity: 1, scale: 1 },
-  transition: { duration: 0.5 }
+  transition: { duration: 0.5, ease: "easeOut" }
 };
 
 export const staggerContainer = {
@@ -40,15 +40,19 @@ export const AnimatedSection: React.FC<{
   className?: string;
   delay?: number;
 }> = ({ children, className = "", delay = 0 }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 50 }}
+  <motion.section
+    initial={{ opacity: 0, y: 30 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.6, delay }}
+    viewport={{ once: true, margin: "-30px 0px" }}
+    transition={{
+      duration: 0.4,
+      delay,
+      ease: "easeOut"
+    }}
     className={className}
   >
     {children}
-  </motion.div>
+  </motion.section>
 );
 
 export const AnimatedCard: React.FC<{
@@ -57,11 +61,24 @@ export const AnimatedCard: React.FC<{
   delay?: number;
 }> = ({ children, className = "", delay = 0 }) => (
   <motion.div
-    initial={{ opacity: 0, y: 30, scale: 0.95 }}
+    initial={{ opacity: 0, y: 20, scale: 0.98 }}
     whileInView={{ opacity: 1, y: 0, scale: 1 }}
-    viewport={{ once: true, margin: "-50px" }}
-    whileHover={{ y: -5, scale: 1.02 }}
-    transition={{ duration: 0.4, delay }}
+    viewport={{ once: true, margin: "-20px 0px" }}
+    whileHover={{
+      y: -6,
+      scale: 1.02,
+      transition: { duration: 0.2, ease: "easeOut" }
+    }}
+    whileTap={{
+      scale: 0.98,
+      y: -3,
+      transition: { duration: 0.1, ease: "easeInOut" }
+    }}
+    transition={{
+      duration: 0.3,
+      delay,
+      ease: "easeOut"
+    }}
     className={className}
   >
     {children}
@@ -72,13 +89,22 @@ export const AnimatedButton: React.FC<{
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
-}> = ({ children, className = "", onClick }) => (
+  disabled?: boolean;
+}> = ({ children, className = "", onClick, disabled = false }) => (
   <motion.button
-    whileHover={{ scale: 1.05 }}
-    whileTap={{ scale: 0.95 }}
-    transition={{ duration: 0.2 }}
     className={className}
     onClick={onClick}
+    disabled={disabled}
+    whileHover={{
+      y: -3,
+      scale: 1.05,
+      transition: { duration: 0.15, ease: "easeOut" }
+    }}
+    whileTap={{
+      scale: 0.95,
+      y: -1,
+      transition: { duration: 0.1, ease: "easeInOut" }
+    }}
   >
     {children}
   </motion.button>
@@ -95,9 +121,15 @@ export const AnimatedImage: React.FC<{
     className={className}
     initial={{ opacity: 0, scale: 1.1 }}
     whileInView={{ opacity: 1, scale: 1 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6 }}
-    whileHover={{ scale: 1.05 }}
+    viewport={{ once: true, margin: "-30px 0px" }}
+    whileHover={{
+      scale: 1.05,
+      transition: { duration: 0.3, ease: "easeOut" }
+    }}
+    transition={{
+      duration: 0.6,
+      ease: "easeOut"
+    }}
   />
 );
 
@@ -109,8 +141,12 @@ export const AnimatedText: React.FC<{
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5, delay }}
+    viewport={{ once: true, margin: "-20px 0px" }}
+    transition={{
+      duration: 0.4,
+      delay,
+      ease: "easeOut"
+    }}
     className={className}
   >
     {children}
@@ -119,27 +155,32 @@ export const AnimatedText: React.FC<{
 
 export const AnimatedCounter: React.FC<{
   value: number;
-  suffix?: string;
   className?: string;
-}> = ({ value, suffix = "", className = "" }) => {
-  const [count, setCount] = React.useState(0);
+  delay?: number;
+}> = ({ value, className = "", delay = 0 }) => {
+  const [count, setCount] = useState(0);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const timer = setTimeout(() => {
       setCount(value);
-    }, 500);
+    }, delay * 1000);
 
     return () => clearTimeout(timer);
-  }, [value]);
+  }, [value, delay]);
 
   return (
     <motion.span
+      initial={{ opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-20px 0px" }}
+      transition={{
+        duration: 0.3,
+        delay,
+        ease: "easeOut"
+      }}
       className={className}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
     >
-      {count}{suffix}
+      {count}
     </motion.span>
   );
 };
@@ -150,6 +191,7 @@ export const useScrollAnimation = () => {
   const ref = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
+    const currentRef = ref.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -159,13 +201,13 @@ export const useScrollAnimation = () => {
       { threshold: 0.1 }
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, []);

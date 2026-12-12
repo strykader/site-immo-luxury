@@ -1,32 +1,107 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, MessageCircle, X, Loader2 } from 'lucide-react';
+import { Send, MessageCircle, X, Building2, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { useNavigate } from 'react-router-dom';
 
 interface Message {
   id: string;
   text: string;
   sender: 'user' | 'bot';
   timestamp: Date;
+  hasMenu?: boolean;
+  menuItems?: any[];
 }
 
 const Chatbot = () => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      text: 'Bonjour ! Comment puis-je vous aider aujourd\'hui ?',
+      text: 'Bonjour ! Comment puis-je vous aider ?',
       sender: 'bot',
       timestamp: new Date(),
+      hasMenu: true,
+      menuItems: [
+        {
+          text: 'Voir nos biens',
+          icon: <Building2 className="h-4 w-4" />,
+          action: 'navigate',
+          target: '/nos-biens'
+        },
+        {
+          text: 'Nous contacter',
+          icon: <Phone className="h-4 w-4" />,
+          action: 'navigate',
+          target: '/contact'
+        }
+      ]
     },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Base de connaissances simplifiée
+  const knowledgeBase: any = {
+    'biens': {
+      keywords: ['bien', 'biens', 'appartement', 'maison', 'propriété'],
+      response: 'Découvrez notre sélection de biens immobiliers de standing.',
+      hasMenu: true,
+      menuItems: [
+        {
+          text: 'Voir nos biens',
+          icon: <Building2 className="h-4 w-4" />,
+          action: 'navigate',
+          target: '/nos-biens'
+        }
+      ]
+    },
+    'contact': {
+      keywords: ['contact', 'contacter', 'téléphone', 'email', 'adresse'],
+      response: 'Nous sommes là pour vous accompagner.',
+      hasMenu: true,
+      menuItems: [
+        {
+          text: 'Nous contacter',
+          icon: <Phone className="h-4 w-4" />,
+          action: 'navigate',
+          target: '/contact'
+        }
+      ]
+    },
+    'prix': {
+      keywords: ['prix', 'tarif', 'coût', 'combien'],
+      response: 'Nos prix varient selon le type de bien. Contactez-nous pour un devis personnalisé.',
+      hasMenu: true,
+      menuItems: [
+        {
+          text: 'Nous contacter',
+          icon: <Phone className="h-4 w-4" />,
+          action: 'navigate',
+          target: '/contact'
+        }
+      ]
+    },
+    'services': {
+      keywords: ['service', 'services', 'offre'],
+      response: 'Nous proposons des services immobiliers complets : vente, achat, location et gestion.',
+      hasMenu: true,
+      menuItems: [
+        {
+          text: 'Voir nos biens',
+          icon: <Building2 className="h-4 w-4" />,
+          action: 'navigate',
+          target: '/nos-biens'
+        }
+      ]
+    }
+  };
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -39,6 +114,65 @@ const Chatbot = () => {
       inputRef.current.focus();
     }
   }, [isOpen]);
+
+  const generateResponse = (userMessage: string): { text: string; hasMenu?: boolean; menuItems?: any[] } => {
+    const message = userMessage.toLowerCase();
+
+    // Vérifier la base de connaissances
+    for (const [category, data] of Object.entries(knowledgeBase)) {
+      const knowledgeData = data as any;
+      if (knowledgeData.keywords.some((keyword: string) => message.includes(keyword))) {
+        return {
+          text: knowledgeData.response,
+          hasMenu: knowledgeData.hasMenu,
+          menuItems: knowledgeData.menuItems
+        };
+      }
+    }
+
+    // Réponses simples par défaut
+    if (message.includes('bonjour') || message.includes('salut')) {
+      return {
+        text: 'Bonjour ! Comment puis-je vous aider ?',
+        hasMenu: true,
+        menuItems: messages[0].menuItems
+      };
+    }
+
+    if (message.includes('merci')) {
+      return {
+        text: 'Je vous en prie !',
+        hasMenu: true,
+        menuItems: messages[0].menuItems
+      };
+    }
+
+    // Réponse par défaut
+    return {
+      text: 'Je peux vous aider à découvrir nos biens ou nous contacter.',
+      hasMenu: true,
+      menuItems: messages[0].menuItems
+    };
+  };
+
+  const handleMenuAction = (item: any) => {
+    if (item.action === 'navigate' && item.target) {
+      navigate(item.target);
+      addBotMessage('Je vous redirige...');
+    }
+  };
+
+  const addBotMessage = (text: string, hasMenu = false, menuItems?: any[]) => {
+    const botMessage: Message = {
+      id: (Date.now() + 1).toString(),
+      text,
+      sender: 'bot',
+      timestamp: new Date(),
+      hasMenu,
+      menuItems
+    };
+    setMessages(prev => [...prev, botMessage]);
+  };
 
   const sendMessage = async () => {
     if (!input.trim() || isLoading) return;
@@ -54,44 +188,21 @@ const Chatbot = () => {
     setInput('');
     setIsLoading(true);
 
-    try {
-      const response = await fetch('https://n8n.srv933307.hstgr.cloud/webhook/rag-agent', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: userMessage.text,
-          timestamp: userMessage.timestamp.toISOString(),
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Erreur de réseau');
-      }
-
-      const data = await response.json();
+    setTimeout(() => {
+      const botResponse = generateResponse(userMessage.text);
 
       const botMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: data.response || data.message || 'Désolé, je n\'ai pas pu traiter votre demande.',
+        text: botResponse.text,
         sender: 'bot',
         timestamp: new Date(),
+        hasMenu: botResponse.hasMenu,
+        menuItems: botResponse.menuItems
       };
 
       setMessages(prev => [...prev, botMessage]);
-    } catch (error) {
-      console.error('Erreur lors de l\'envoi du message:', error);
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        text: 'Désolé, une erreur s\'est produite. Veuillez réessayer.',
-        sender: 'bot',
-        timestamp: new Date(),
-      };
-      setMessages(prev => [...prev, errorMessage]);
-    } finally {
       setIsLoading(false);
-    }
+    }, 800);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -103,105 +214,110 @@ const Chatbot = () => {
 
   return (
     <>
-      {/* Chatbot Toggle Button */}
+      {/* Bouton du chatbot */}
       <Button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg transition-all duration-300 z-50",
-          "bg-primary hover:bg-primary/90 text-primary-foreground",
-          "hover:scale-110 active:scale-95",
-          isOpen && "rotate-180"
+          "fixed bottom-6 right-6 h-12 w-12 rounded-full shadow-lg transition-all duration-300 z-50",
+          "bg-secondary hover:bg-secondary/90 text-black",
+          "hover:scale-110 active:scale-95"
         )}
         size="icon"
       >
-        {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+        {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
       </Button>
 
-      {/* Chatbot Window */}
+      {/* Fenêtre du chatbot */}
       <div
         className={cn(
-          "fixed bottom-24 right-6 w-96 h-[500px] transition-all duration-300 z-40",
+          "fixed bottom-20 right-6 w-80 h-96 transition-all duration-300 z-40",
           "transform origin-bottom-right",
           isOpen
             ? "scale-100 opacity-100 translate-y-0"
             : "scale-0 opacity-0 translate-y-4 pointer-events-none"
         )}
       >
-        <Card className="h-full flex flex-col shadow-2xl border-border bg-card">
-          {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-primary text-primary-foreground rounded-t-lg">
-            <div className="flex items-center space-x-2">
-              <MessageCircle className="h-5 w-5" />
-              <h3 className="font-semibold">Assistant IA</h3>
+        <Card className="h-full flex flex-col shadow-xl border-border bg-card">
+          {/* Header simplifié */}
+          <div className="flex items-center p-3 bg-card border-b border-border">
+            <div className="w-6 h-6 bg-secondary rounded-full flex items-center justify-center mr-2">
+              <MessageCircle className="h-3 w-3 text-black" />
             </div>
-            <div className="flex items-center space-x-1">
-              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-              <span className="text-xs opacity-90">En ligne</span>
-            </div>
+            <span className="font-medium text-sm">Assistant</span>
           </div>
 
           {/* Messages */}
-          <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
-            <div className="space-y-4">
+          <ScrollArea className="flex-1 p-3" ref={scrollAreaRef}>
+            <div className="space-y-3">
               {messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={cn(
-                    "flex animate-in slide-in-from-bottom-2 duration-300",
-                    message.sender === 'user' ? 'justify-end' : 'justify-start'
-                  )}
-                >
+                <div key={message.id}>
                   <div
                     className={cn(
-                      "max-w-[80%] rounded-lg px-3 py-2 text-sm",
-                      "transition-all duration-200 hover:scale-[1.02]",
-                      message.sender === 'user'
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground"
+                      "flex animate-in slide-in-from-bottom-2 duration-300",
+                      message.sender === 'user' ? 'justify-end' : 'justify-start'
                     )}
                   >
-                    <p className="whitespace-pre-wrap">{message.text}</p>
-                    <p className="text-xs opacity-70 mt-1">
-                      {message.timestamp.toLocaleTimeString('fr-FR', {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })}
-                    </p>
+                    <div
+                      className={cn(
+                        "max-w-[75%] rounded-lg px-3 py-2 text-sm",
+                        message.sender === 'user'
+                          ? "bg-secondary text-black"
+                          : "bg-muted text-foreground"
+                      )}
+                    >
+                      <p className="whitespace-pre-wrap">{message.text}</p>
+                    </div>
                   </div>
+
+                  {/* Menu simplifié */}
+                  {message.sender === 'bot' && message.hasMenu && message.menuItems && (
+                    <div className="flex flex-wrap gap-2 mt-2 ml-0">
+                      {message.menuItems.map((item, index) => (
+                        <Button
+                          key={index}
+                          variant="outline"
+                          size="sm"
+                          onClick={() => handleMenuAction(item)}
+                          className="text-xs bg-secondary/10 hover:bg-secondary/20 border-secondary/30 text-secondary"
+                        >
+                          {item.text}
+                        </Button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
 
-              {/* Loading indicator */}
+              {/* Indicateur de chargement */}
               {isLoading && (
-                <div className="flex justify-start animate-in slide-in-from-bottom-2 duration-300">
-                  <div className="bg-muted text-muted-foreground rounded-lg px-3 py-2 text-sm flex items-center space-x-2">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>En train d'écrire...</span>
+                <div className="flex justify-start">
+                  <div className="bg-muted text-foreground rounded-lg px-3 py-2 text-sm">
+                    <span>...</span>
                   </div>
                 </div>
               )}
             </div>
           </ScrollArea>
 
-          {/* Input */}
-          <div className="p-4 border-t border-border">
+          {/* Input simplifié */}
+          <div className="p-3 border-t border-border">
             <div className="flex space-x-2">
               <Input
                 ref={inputRef}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Tapez votre message..."
+                placeholder="Votre message..."
                 disabled={isLoading}
-                className="flex-1 focus:ring-2 focus:ring-primary transition-all duration-200"
+                className="flex-1 text-sm focus:ring-1 focus:ring-secondary"
               />
               <Button
                 onClick={sendMessage}
                 disabled={!input.trim() || isLoading}
-                size="icon"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200 hover:scale-105 active:scale-95"
+                size="sm"
+                className="bg-secondary hover:bg-secondary/90 text-black"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-3 w-3" />
               </Button>
             </div>
           </div>

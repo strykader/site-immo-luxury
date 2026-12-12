@@ -6,139 +6,96 @@ export type Json =
   | { [key: string]: Json | undefined }
   | Json[]
 
-export type Database = {
-  // Allows to automatically instanciate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "12.2.12 (cd3cf9e)"
-  }
+export interface Database {
   public: {
     Tables: {
-      cities: {
-        Row: {
-          id: string
-          name: string
-        }
-        Insert: {
-          id?: string
-          name: string
-        }
-        Update: {
-          id?: string
-          name?: string
-        }
-        Relationships: []
-      }
-      documents: {
-        Row: {
-          content: string | null
-          embedding: string | null
-          id: number
-          metadata: Json | null
-        }
-        Insert: {
-          content?: string | null
-          embedding?: string | null
-          id?: number
-          metadata?: Json | null
-        }
-        Update: {
-          content?: string | null
-          embedding?: string | null
-          id?: number
-          metadata?: Json | null
-        }
-        Relationships: []
-      }
-      Documents: {
-        Row: {
-          created_at: string
-          id: number
-        }
-        Insert: {
-          created_at?: string
-          id?: number
-        }
-        Update: {
-          created_at?: string
-          id?: number
-        }
-        Relationships: []
-      }
-      localities: {
-        Row: {
-          city_id: string | null
-          created_at: string | null
-          description: string | null
-          id: string
-          name: string
-        }
-        Insert: {
-          city_id?: string | null
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          name: string
-        }
-        Update: {
-          city_id?: string | null
-          created_at?: string | null
-          description?: string | null
-          id?: string
-          name?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "localities_city_id_fkey"
-            columns: ["city_id"]
-            isOneToOne: false
-            referencedRelation: "cities"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       properties: {
         Row: {
-          created_at: string | null
-          description: string | null
           id: string
-          image_url: string | null
-          latitude: number | null
-          locality_id: string | null
-          longitude: number | null
-          prix_dinar: number | null
-          status: Database["public"]["Enums"]["property_status"]
-          surface_m2: number | null
           title: string
+          description: string | null
+          prix_dinar: number | null
+          surface_m2: number | null
+          nb_pieces: number | null
+          nb_chambres: number | null
+          nb_sdb: number | null
+          status: string
+          image_url: string | null
+          locality_id: string | null
           typology_id: string | null
+          property_type_id: string | null
+          exact_address: string | null
+          nb_rooms: number | null
+          nb_bathrooms: number | null
+          floor_number: number | null
+          has_elevator: boolean | null
+          has_parking: boolean | null
+          year_built: number | null
+          energy_class: string | null
+          is_furnished: boolean | null
+          available_from: string | null
+          contact_phone: string | null
+          contact_email: string | null
+          created_at: string
+          updated_at: string | null
         }
         Insert: {
-          created_at?: string | null
-          description?: string | null
           id?: string
-          image_url?: string | null
-          latitude?: number | null
-          locality_id?: string | null
-          longitude?: number | null
-          prix_dinar?: number | null
-          status: Database["public"]["Enums"]["property_status"]
-          surface_m2?: number | null
           title: string
+          description?: string | null
+          prix_dinar?: number | null
+          surface_m2?: number | null
+          nb_pieces?: number | null
+          nb_chambres?: number | null
+          nb_sdb?: number | null
+          status?: string
+          image_url?: string | null
+          locality_id?: string | null
           typology_id?: string | null
+          property_type_id?: string | null
+          exact_address?: string | null
+          nb_rooms?: number | null
+          nb_bathrooms?: number | null
+          floor_number?: number | null
+          has_elevator?: boolean | null
+          has_parking?: boolean | null
+          year_built?: number | null
+          energy_class?: string | null
+          is_furnished?: boolean | null
+          available_from?: string | null
+          contact_phone?: string | null
+          contact_email?: string | null
+          created_at?: string
+          updated_at?: string | null
         }
         Update: {
-          created_at?: string | null
-          description?: string | null
           id?: string
-          image_url?: string | null
-          latitude?: number | null
-          locality_id?: string | null
-          longitude?: number | null
-          prix_dinar?: number | null
-          status?: Database["public"]["Enums"]["property_status"]
-          surface_m2?: number | null
           title?: string
+          description?: string | null
+          prix_dinar?: number | null
+          surface_m2?: number | null
+          nb_pieces?: number | null
+          nb_chambres?: number | null
+          nb_sdb?: number | null
+          status?: string
+          image_url?: string | null
+          locality_id?: string | null
           typology_id?: string | null
+          property_type_id?: string | null
+          exact_address?: string | null
+          nb_rooms?: number | null
+          nb_bathrooms?: number | null
+          floor_number?: number | null
+          has_elevator?: boolean | null
+          has_parking?: boolean | null
+          year_built?: number | null
+          energy_class?: string | null
+          is_furnished?: boolean | null
+          available_from?: string | null
+          contact_phone?: string | null
+          contact_email?: string | null
+          created_at?: string
+          updated_at?: string | null
         }
         Relationships: [
           {
@@ -155,41 +112,186 @@ export type Database = {
             referencedRelation: "typologies"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "properties_property_type_id_fkey"
+            columns: ["property_type_id"]
+            isOneToOne: false
+            referencedRelation: "property_types"
+            referencedColumns: ["id"]
+          }
         ]
       }
-      Testimonials: {
+      localities: {
         Row: {
-          id: number
-          name: string | null
-          surname_firstchar: string | null
-          testimonial: string | null
+          id: string
+          name: string
+          created_at: string
         }
         Insert: {
-          id?: number
-          name?: string | null
-          surname_firstchar?: string | null
-          testimonial?: string | null
+          id?: string
+          name: string
+          created_at?: string
         }
         Update: {
-          id?: number
-          name?: string | null
-          surname_firstchar?: string | null
-          testimonial?: string | null
+          id?: string
+          name?: string
+          created_at?: string
         }
         Relationships: []
       }
       typologies: {
         Row: {
           id: string
-          label: string
+          name: string
+          created_at: string
         }
         Insert: {
           id?: string
-          label: string
+          name: string
+          created_at?: string
         }
         Update: {
           id?: string
-          label?: string
+          name?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      property_types: {
+        Row: {
+          id: string
+          name: string
+          description: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          description?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          description?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      amenities: {
+        Row: {
+          id: string
+          name: string
+          icon: string | null
+          category: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          name: string
+          icon?: string | null
+          category?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          icon?: string | null
+          category?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      property_amenities: {
+        Row: {
+          property_id: string
+          amenity_id: string
+        }
+        Insert: {
+          property_id: string
+          amenity_id: string
+        }
+        Update: {
+          property_id?: string
+          amenity_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "property_amenities_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "property_amenities_amenity_id_fkey"
+            columns: ["amenity_id"]
+            isOneToOne: false
+            referencedRelation: "amenities"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
+      shared_admin_sessions: {
+        Row: {
+          id: string
+          user_id: string | null
+          session_token: string
+          email_verified: boolean
+          verification_code: string | null
+          verification_expires_at: string | null
+          last_activity: string
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string | null
+          session_token: string
+          email_verified?: boolean
+          verification_code?: string | null
+          verification_expires_at?: string | null
+          last_activity?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string | null
+          session_token?: string
+          email_verified?: boolean
+          verification_code?: string | null
+          verification_expires_at?: string | null
+          last_activity?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      admin_config: {
+        Row: {
+          id: string
+          shared_email: string
+          shared_password_hash: string
+          require_email_verification: boolean
+          session_duration_hours: number
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          shared_email: string
+          shared_password_hash: string
+          require_email_verification?: boolean
+          session_duration_hours?: number
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          shared_email?: string
+          shared_password_hash?: string
+          require_email_verification?: boolean
+          session_duration_hours?: number
+          created_at?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -198,110 +300,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      binary_quantize: {
-        Args: { "": string } | { "": unknown }
-        Returns: unknown
-      }
-      halfvec_avg: {
-        Args: { "": number[] }
-        Returns: unknown
-      }
-      halfvec_out: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      halfvec_send: {
-        Args: { "": unknown }
-        Returns: string
-      }
-      halfvec_typmod_in: {
-        Args: { "": unknown[] }
-        Returns: number
-      }
-      hnsw_bit_support: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      hnsw_halfvec_support: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      hnsw_sparsevec_support: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      hnswhandler: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      ivfflat_bit_support: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      ivfflat_halfvec_support: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      ivfflathandler: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      l2_norm: {
-        Args: { "": unknown } | { "": unknown }
-        Returns: number
-      }
-      l2_normalize: {
-        Args: { "": string } | { "": unknown } | { "": unknown }
-        Returns: unknown
-      }
-      match_documents: {
-        Args: { query_embedding: string; match_count?: number; filter?: Json }
-        Returns: {
-          id: number
-          content: string
-          metadata: Json
-          similarity: number
-        }[]
-      }
-      sparsevec_out: {
-        Args: { "": unknown }
-        Returns: unknown
-      }
-      sparsevec_send: {
-        Args: { "": unknown }
-        Returns: string
-      }
-      sparsevec_typmod_in: {
-        Args: { "": unknown[] }
-        Returns: number
-      }
-      vector_avg: {
-        Args: { "": number[] }
-        Returns: string
-      }
-      vector_dims: {
-        Args: { "": string } | { "": unknown }
-        Returns: number
-      }
-      vector_norm: {
-        Args: { "": string }
-        Returns: number
-      }
-      vector_out: {
-        Args: { "": string }
-        Returns: unknown
-      }
-      vector_send: {
-        Args: { "": string }
-        Returns: string
-      }
-      vector_typmod_in: {
-        Args: { "": unknown[] }
-        Returns: number
-      }
+      [_ in never]: never
     }
     Enums: {
-      property_status: "lancement" | "en_cours" | "livré"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -315,116 +317,116 @@ type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    | { schema: keyof DatabaseWithoutInternals },
+  | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+  ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+    DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+  : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+    DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
-    ? R
-    : never
+  ? R
+  : never
   : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
-      }
-      ? R
-      : never
-    : never
+    DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] &
+    DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+  ? R
+  : never
+  : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+  | keyof DefaultSchema["Tables"]
+  | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+  ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+  : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
-    }
-    ? I
-    : never
+    Insert: infer I
+  }
+  ? I
+  : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I
-      }
-      ? I
-      : never
-    : never
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+    Insert: infer I
+  }
+  ? I
+  : never
+  : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+  | keyof DefaultSchema["Tables"]
+  | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+  ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+  : never = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
-    }
-    ? U
-    : never
+    Update: infer U
+  }
+  ? U
+  : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U
-      }
-      ? U
-      : never
-    : never
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+    Update: infer U
+  }
+  ? U
+  : never
+  : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema["Enums"]
-    | { schema: keyof DatabaseWithoutInternals },
+  | keyof DefaultSchema["Enums"]
+  | { schema: keyof DatabaseWithoutInternals },
   EnumName extends DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+  ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+  : never = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
-    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof DatabaseWithoutInternals },
+  | keyof DefaultSchema["CompositeTypes"]
+  | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+  ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+  : never = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
-    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
 
 export const Constants = {
   public: {

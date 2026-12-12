@@ -1,9 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Trash2, BarChart3, X } from "lucide-react";
+import { ArrowLeft, Trash2, BarChart3, X, Plus } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+
+import { useComparison } from "@/components/ComparisonSystem";
 
 interface Property {
   id: string;
@@ -19,23 +22,12 @@ interface Property {
 
 const Comparaison: React.FC = () => {
   const navigate = useNavigate();
-  const [comparisonItems, setComparisonItems] = useState<Property[]>([]);
+  const { comparisonItems, removeFromComparison, clearComparison } = useComparison();
 
+  // Scroll to top when component mounts
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem('comparison') || '[]');
-    setComparisonItems(stored);
+    window.scrollTo(0, 0);
   }, []);
-
-  const removeFromComparison = (propertyId: string) => {
-    const newComparison = comparisonItems.filter(item => item.id !== propertyId);
-    setComparisonItems(newComparison);
-    localStorage.setItem('comparison', JSON.stringify(newComparison));
-  };
-
-  const clearComparison = () => {
-    setComparisonItems([]);
-    localStorage.removeItem('comparison');
-  };
 
   const formatPrice = (price: number, status?: string) => {
     const isRental = status === "À louer" || status === "Loué";
@@ -44,22 +36,54 @@ const Comparaison: React.FC = () => {
 
   if (comparisonItems.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-background">
         <Header />
-        <div className="flex items-center justify-center h-screen">
+        <motion.div
+          className="flex items-center justify-center h-screen"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
           <div className="text-center">
-            <BarChart3 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+            >
+              <BarChart3 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+            </motion.div>
+            <motion.h2
+              className="text-2xl font-bold text-foreground mb-2"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
+            >
               Aucun bien à comparer
-            </h2>
-            <p className="text-gray-600 mb-6">
+            </motion.h2>
+            <motion.p
+              className="text-muted-foreground mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
+            >
               Ajoutez des biens à votre comparaison depuis la page des biens.
-            </p>
-            <Button onClick={() => navigate('/nos-biens')}>
-              Voir nos biens
-            </Button>
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4, ease: "easeOut" }}
+            >
+              <Button
+                onClick={() => navigate('/nos-biens')}
+                className="bg-secondary hover:bg-secondary/90 text-black transition-all duration-300 hover:scale-105"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Ajouter des biens
+              </Button>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
+        <Footer />
       </div>
     );
   }
@@ -76,120 +100,195 @@ const Comparaison: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background pt-20">
       <Header />
 
       {/* Header */}
-      <div className="bg-white shadow-sm">
+      <motion.div
+        className="bg-card shadow-sm"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <Button
-                variant="outline"
-                onClick={() => navigate('/nos-biens')}
-                className="flex items-center gap-2"
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2, ease: "easeInOut" }}
               >
-                <ArrowLeft className="w-4 h-4" />
-                Retour
-              </Button>
-              <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                <Button
+                  variant="outline"
+                  onClick={() => navigate('/nos-biens')}
+                  className="flex items-center gap-2 border-secondary/30 text-secondary hover:bg-secondary hover:text-black transition-all duration-300"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  Retour
+                </Button>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+              >
+                <h1 className="text-3xl font-bold text-foreground mb-2">
                   Comparaison de Biens
                 </h1>
-                <p className="text-lg text-gray-600">
+                <p className="text-lg text-muted-foreground">
                   {comparisonItems.length} bien{comparisonItems.length > 1 ? 's' : ''} à comparer
                 </p>
-              </div>
+              </motion.div>
             </div>
-            <Button
-              variant="destructive"
-              onClick={clearComparison}
-              className="flex items-center gap-2"
+            <motion.div
+              className="flex gap-2"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
             >
-              <Trash2 className="w-4 h-4" />
-              Vider la comparaison
-            </Button>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2, ease: "easeInOut" }}
+              >
+                <Button
+                  onClick={() => navigate('/nos-biens')}
+                  className="bg-secondary hover:bg-secondary/90 text-black transition-all duration-300"
+                >
+                  <Plus className="w-4 h-4 mr-2" />
+                  Ajouter des biens
+                </Button>
+              </motion.div>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                transition={{ duration: 0.2, ease: "easeInOut" }}
+              >
+                <Button
+                  variant="outline"
+                  onClick={clearComparison}
+                  className="border-red-500/30 text-red-500 hover:bg-red-500 hover:text-white transition-all duration-300"
+                >
+                  <Trash2 className="w-4 h-4 mr-2" />
+                  Vider la comparaison
+                </Button>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Tableau de comparaison */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <Card>
-          <CardContent className="p-0">
-            <div className="overflow-x-auto">
-              <table className="w-full">
-                <thead>
-                  <tr className="bg-gray-50">
-                    <th className="px-4 py-3 text-left text-sm font-medium text-gray-900 border-b">
-                      Critères
-                    </th>
-                    {comparisonItems.map((property) => (
-                      <th key={property.id} className="px-4 py-3 text-center text-sm font-medium text-gray-900 border-b min-w-[200px]">
-                        <div className="relative">
-                          <button
-                            onClick={() => removeFromComparison(property.id)}
-                            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors"
+      <motion.div
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+      >
+        <motion.div
+          className="bg-card rounded-lg shadow overflow-hidden border border-border"
+          whileHover={{ boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1)" }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+        >
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-muted">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider">
+                    Critères
+                  </th>
+                  <AnimatePresence>
+                    {comparisonItems.map((property, index) => (
+                      <motion.th
+                        key={property.id}
+                        className="px-6 py-3 text-left text-xs font-medium text-muted-foreground uppercase tracking-wider"
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        transition={{ duration: 0.3, delay: index * 0.1, ease: "easeOut" }}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span>Bien {index + 1}</span>
+                          <motion.div
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.9 }}
+                            transition={{ duration: 0.2, ease: "easeInOut" }}
                           >
-                            <X className="w-3 h-3" />
-                          </button>
-                          <img
-                            src={property.image}
-                            alt={property.title}
-                            className="w-full h-32 object-cover rounded-lg mb-2"
-                          />
-                          <p className="font-semibold text-sm">{property.title}</p>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => removeFromComparison(property.id)}
+                              className="text-red-500 hover:text-red-400 hover:bg-red-500/10 transition-all duration-300"
+                            >
+                              <X className="w-4 h-4" />
+                            </Button>
+                          </motion.div>
                         </div>
-                      </th>
+                      </motion.th>
                     ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparisonFields.map((field) => (
-                    <tr key={field.key} className="border-b hover:bg-gray-50">
-                      <td className="px-4 py-3 text-sm font-medium text-gray-900 bg-gray-50">
-                        {field.label}
-                      </td>
-                      {comparisonItems.map((property) => (
-                        <td key={`${property.id}-${field.key}`} className="px-4 py-3 text-sm text-gray-900 text-center">
+                  </AnimatePresence>
+                </tr>
+              </thead>
+              <tbody className="bg-card divide-y divide-border">
+                {comparisonFields.map((field, fieldIndex) => (
+                  <motion.tr
+                    key={field.key}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: fieldIndex * 0.05, ease: "easeOut" }}
+                  >
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-foreground bg-muted">
+                      {field.label}
+                    </td>
+                    <AnimatePresence>
+                      {comparisonItems.map((property, propertyIndex) => (
+                        <motion.td
+                          key={`${property.id}-${field.key}`}
+                          className="px-6 py-4 whitespace-nowrap text-sm text-foreground"
+                          initial={{ opacity: 0, scale: 0.95 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.95 }}
+                          transition={{ duration: 0.3, delay: propertyIndex * 0.1, ease: "easeOut" }}
+                        >
                           {field.type === 'image' ? (
-                            <img
-                              src={property[field.key as keyof Property] as string}
+                            <motion.img
+                              src={property.image}
                               alt={property.title}
-                              className="w-16 h-16 object-cover rounded mx-auto"
+                              className="w-20 h-20 object-cover rounded-lg"
+                              whileHover={{ scale: 1.05 }}
+                              transition={{ duration: 0.2, ease: "easeInOut" }}
                             />
                           ) : field.type === 'price' ? (
-                            <span className="font-semibold text-green-600">
+                            <motion.span
+                              className="font-semibold text-secondary"
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ duration: 0.3, delay: 0.2, ease: "easeOut" }}
+                            >
                               {formatPrice(property.price, property.status)}
-                            </span>
+                            </motion.span>
                           ) : (
-                            <span>{property[field.key as keyof Property] as string || 'N/A'}</span>
+                            <span>{property[field.key as keyof Property] || 'N/A'}</span>
                           )}
-                        </td>
+                        </motion.td>
                       ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </CardContent>
-        </Card>
+                    </AnimatePresence>
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+      </motion.div>
 
-        {/* Actions */}
-        <div className="mt-8 flex justify-center gap-4">
-          <Button
-            variant="outline"
-            onClick={() => navigate('/nos-biens')}
-          >
-            Ajouter d'autres biens
-          </Button>
-          <Button
-            onClick={() => navigate('/contact')}
-          >
-            Demander un conseil
-          </Button>
-        </div>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px 0px" }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+      >
+        <Footer />
+      </motion.div>
     </div>
   );
 };
